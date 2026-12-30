@@ -1,0 +1,44 @@
+{
+  "name": "edgequill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small self-hosted edge-native publishing backend for static-ish sites on Cloudflare Workers, D1, and R2",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --env dev",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.scripts.json && tsc --noEmit -p test/tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "cms": "tsx scripts/cms.ts",
+    "token:mint": "tsx scripts/tokens.ts mint",
+    "token:revoke": "tsx scripts/tokens.ts revoke",
+    "seed:dev": "tsx scripts/seed-dev.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/u-things/edgequill.git"
+  },
+  "homepage": "https://github.com/u-things/edgequill#readme",
+  "bugs": {
+    "url": "https://github.com/u-things/edgequill/issues"
+  },
+  "dependencies": {
+    "hono": "^5.0.6",
+    "marked": "^18.4.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

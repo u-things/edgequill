@@ -1,0 +1,131 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "edgequill",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  // Top-level bindings are for local `wrangler dev` and Vitest only.
+  // Always deploy with `--env dev` or `--env prod`. Never deploy the unnamed root Worker.
+  "vars": {
+    "ENVIRONMENT": "dev",
+    "AUDIT_LOG_RETENTION_DAYS": "365",
+    "REVISION_RETENTION_DAYS": "0"
+  },
+  "secrets": {
+    "required": ["PREVIEW_HMAC_SECRET"]
+  },
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "edgequill-dev",
+      "database_id": "e16b5626-8442-4628-8bf4-76f734f9677f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "edgequill-media-dev"
+    },
+    {
+      "binding": "MEDIA_BACKUP",
+      "bucket_name": "edgequill-media-backup-dev"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "WRITE_RATE_LIMITER",
+      "namespace_id": "1101",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  "env": {
+    "dev": {
+      "name": "edgequill-dev",
+      "vars": {
+        "ENVIRONMENT": "dev",
+        "AUDIT_LOG_RETENTION_DAYS": "365",
+        "REVISION_RETENTION_DAYS": "0"
+      },
+      "secrets": {
+        "required": ["PREVIEW_HMAC_SECRET"]
+      },
+      "triggers": {
+        "crons": ["0 3 * * *"]
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "edgequill-dev",
+              "database_id": "e16b5626-8442-4628-8bf4-76f734f9677f",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "MEDIA",
+          "bucket_name": "edgequill-media-dev"
+        },
+        {
+          "binding": "MEDIA_BACKUP",
+          "bucket_name": "edgequill-media-backup-dev"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "WRITE_RATE_LIMITER",
+          "namespace_id": "1101",
+          "simple": { "limit": 60, "period": 60 }
+        }
+      ]
+    },
+    "prod": {
+      "name": "edgequill-prod",
+      "vars": {
+        "ENVIRONMENT": "prod",
+        "AUDIT_LOG_RETENTION_DAYS": "365",
+        "REVISION_RETENTION_DAYS": "0"
+      },
+      "secrets": {
+        "required": ["PREVIEW_HMAC_SECRET"]
+      },
+      "triggers": {
+        "crons": ["0 3 * * *"]
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "edgequill-prod",
+          // TODO: replace with the real D1 id from `wrangler d1 create edgequill-prod`
+          "database_id": "00000000-0000-0000-0000-000000000002",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "MEDIA",
+          "bucket_name": "edgequill-media-prod"
+        },
+        {
+          "binding": "MEDIA_BACKUP",
+          "bucket_name": "edgequill-media-backup-prod"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "WRITE_RATE_LIMITER",
+          // Distinct namespace so dev and prod rate-limit counters never mix.
+          "namespace_id": "1102",
+          "simple": { "limit": 60, "period": 60 }
+        }
+      ]
+    }
+  }
+}
